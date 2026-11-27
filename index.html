@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="./styles.css">
+
+  <title>Frontend Mentor | Gamer sign-up form</title>
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- ================= Brand column ================= -->
+    <div class="brand">
+
+      <div class="brand-top">
+        <img class="logo" src="./assets/images/logo.svg" alt="NEONCORE" width="169" height="32">
+        <!-- Mobile/tablet only: ready count next to the logo. JS: update with .js-ready -->
+        <p class="ready ready--top js-ready">0/5 ready</p>
+      </div>
+
+      <h1 class="headline"><span class="slashes" aria-hidden="true">//</span>Join the nexus</h1>
+      <p class="tagline">Initialize your NEONCORE identity</p>
+
+      <!-- Operator ID readout (decorative mirror of the form) -->
+      <section class="operator" aria-labelledby="operator-label">
+        <div class="operator-head">
+          <h2 class="operator-label" id="operator-label">Operator ID</h2>
+          <!-- Desktop only. JS: "0/5 ready" -> "5/5 ready" -> "Provisioned"; add .is-complete -->
+          <p class="ready ready--readout js-ready">0/5 ready</p>
+        </div>
+
+        <!-- JS: "Unassigned" until the callsign is valid, then the callsign (remove .is-unassigned) -->
+        <p class="operator-callsign is-unassigned" id="operator-callsign">Unassigned</p>
+
+        <!-- JS: set data-state on each <li>: pending | required | ok | error | locked
+             and put the text in .row-status (Pending, Required, OK, Locked,
+             Missing, Too short, Too long, Bad character, Malformed, Mismatch) -->
+        <ul class="status-list" aria-hidden="true">
+          <li class="status-row" data-row="callsign" data-state="pending">
+            <span class="row-label">Callsign</span><span class="row-line"></span><span class="row-status">Pending</span>
+          </li>
+          <li class="status-row" data-row="email" data-state="pending">
+            <span class="row-label">Email</span><span class="row-line"></span><span class="row-status">Pending</span>
+          </li>
+          <li class="status-row" data-row="password" data-state="pending">
+            <span class="row-label">Password</span><span class="row-line"></span><span class="row-status">Pending</span>
+          </li>
+          <li class="status-row" data-row="confirm" data-state="pending">
+            <span class="row-label">Confirm</span><span class="row-line"></span><span class="row-status">Pending</span>
+          </li>
+          <li class="status-row" data-row="terms" data-state="required">
+            <span class="row-label">Terms</span><span class="row-line"></span><span class="row-status">Required</span>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+
+    <!-- ================= Panel ================= -->
+    <!-- JS: panel.dataset.view = "form" | "success" -->
+    <main class="panel" id="panel" data-view="form">
+
+      <!-- ---------- Sign-up form ---------- -->
+      <form class="form" id="signup-form" novalidate>
+
+        <div class="panel-head">
+          <h2 class="panel-title">New operator</h2>
+          <p class="panel-note">
+            <span class="note-full">All fields required</span>
+            <span class="note-short">All required</span>
+          </p>
+        </div>
+
+        <!-- JS: textContent = "3 fields need attention" on invalid submit -->
+        <p class="sr-only" id="form-status" role="status" aria-live="polite"></p>
+
+        <!-- JS: fieldset.disabled = true to lock the fields while submitting -->
+        <fieldset class="fields" id="fields">
+          <legend class="sr-only">Create your operator account</legend>
+
+          <!-- Callsign -->
+          <!-- JS on .field: add .is-valid or .is-invalid. On the input: aria-invalid="true|false".
+               Error text goes in .error (remove its hidden attribute).
+               Messages: Enter a callsign / Use at least 3 characters /
+               Use 20 characters or fewer / Use letters, numbers, _ or - only -->
+          <div class="field" data-field="callsign">
+            <label class="field-label" for="callsign"><span class="prompt" aria-hidden="true">&gt;</span>Callsign</label>
+            <div class="control">
+              <input id="callsign" name="callsign" type="text" placeholder="e.g. Vortex_07"
+                     autocomplete="username" autocapitalize="off" spellcheck="false" required
+                     aria-describedby="callsign-hint callsign-error">
+              <span class="valid-icon" aria-hidden="true"></span>
+            </div>
+            <div class="field-meta">
+              <p class="hint" id="callsign-hint">3–20 characters: letters, numbers, _ or -</p>
+              <p class="error" id="callsign-error" hidden></p>
+            </div>
+          </div>
+
+          <!-- Email. Messages: Enter your email / Enter a valid email, like you@example.com -->
+          <div class="field" data-field="email">
+            <label class="field-label" for="email"><span class="prompt" aria-hidden="true">&gt;</span>Email</label>
+            <div class="control">
+              <input id="email" name="email" type="email" placeholder="you@example.com"
+                     autocomplete="email" spellcheck="false" required
+                     aria-describedby="email-error">
+              <span class="valid-icon" aria-hidden="true"></span>
+            </div>
+            <div class="field-meta">
+              <p class="error" id="email-error" hidden></p>
+            </div>
+          </div>
+
+          <!-- Password
+               JS: set data-strength="0|1|2|3|4" on .field (0 = empty) and put
+               Weak / Fair / Good / Strong in .strength-label.
+               Messages: Enter a password / Use at least 8 characters
+               Toggle: button[aria-pressed="true"] shows the eye-off icon;
+               switch the input type between password/text and update aria-label
+               ("Show password" / "Hide password"). -->
+          <div class="field" data-field="password" data-strength="0">
+            <label class="field-label" for="password"><span class="prompt" aria-hidden="true">&gt;</span>Password</label>
+            <div class="control has-toggle">
+              <input id="password" name="password" type="password"
+                     autocomplete="new-password" required
+                     aria-describedby="password-hint password-error password-strength">
+              <span class="valid-icon" aria-hidden="true"></span>
+              <button class="toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="password"></button>
+            </div>
+            <div class="strength" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="field-meta">
+              <p class="hint" id="password-hint">At least 8 characters</p>
+              <p class="error" id="password-error" hidden></p>
+              <p class="strength-label" id="password-strength"></p>
+            </div>
+          </div>
+
+          <!-- Confirm password. Messages: Confirm your password / Passwords don't match -->
+          <div class="field" data-field="confirm">
+            <label class="field-label" for="confirm"><span class="prompt" aria-hidden="true">&gt;</span>Confirm password</label>
+            <div class="control has-toggle">
+              <input id="confirm" name="confirm" type="password"
+                     autocomplete="new-password" required
+                     aria-describedby="confirm-error">
+              <span class="valid-icon" aria-hidden="true"></span>
+              <button class="toggle" type="button" aria-label="Show confirmation password" aria-pressed="false" aria-controls="confirm"></button>
+            </div>
+            <div class="field-meta">
+              <p class="error" id="confirm-error" hidden></p>
+            </div>
+          </div>
+
+          <!-- Terms. JS on .terms: add .is-invalid. Message: Accept the terms to continue -->
+          <div class="terms" data-field="terms">
+            <div class="terms-row">
+              <input id="terms" name="terms" type="checkbox" required aria-describedby="terms-error">
+              <label for="terms">I accept the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</label>
+            </div>
+            <p class="error" id="terms-error" hidden></p>
+          </div>
+
+        </fieldset>
+
+        <!-- JS: add .is-loading + aria-disabled="true" + aria-busy="true" while submitting -->
+        <button class="btn" id="submit-btn" type="submit">
+          <span class="btn-text">Initialize account</span>
+          <span class="btn-loading" aria-hidden="true">Transmitting_</span>
+        </button>
+
+        <p class="login">Already an operator? <a href="#">Log in</a></p>
+
+      </form>
+
+      <!-- ---------- Success view ---------- -->
+      <!-- JS: panel.dataset.view = "success", fill #success-callsign, then #success-title.focus() -->
+      <section class="success" id="success" aria-labelledby="success-title">
+        <img class="success-icon" src="./assets/images/icon-hex-check.svg" alt="" width="78" height="72">
+        <h2 class="success-title" id="success-title" tabindex="-1"><span class="slashes" aria-hidden="true">//</span>Handshake complete</h2>
+        <p class="success-text">Operator <strong class="callsign" id="success-callsign">[callsign]</strong> provisioned. Your account is ready.</p>
+        <a class="btn" href="#">Continue to log in</a>
+      </section>
+
+    </main>
+
+  </div>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="#">Mohamed Ahmed Helmy Aboura</a>.
+  </footer>
+<script src="./script.js"></script>
+</body>
+</html>
